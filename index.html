@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoKosova | Vetura në shitje</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f5f8;
+      color: #172033;
+    }
+    header {
+      background: #101d35;
+      color: white;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo { font-size: 27px; font-weight: bold; }
+    .logo span { color: #f5b400; }
+    header p { margin: 5px 0 0; color: #cbd5e1; }
+    .hero {
+      background: linear-gradient(120deg,#10213f,#244d7c);
+      color: white;
+      padding: 55px 7%;
+      text-align: center;
+    }
+    .hero h1 { font-size: 38px; margin: 0 0 12px; }
+    .hero p { color: #dce8f6; }
+    main { max-width: 1150px; margin: 30px auto; padding: 0 18px; }
+    .panel {
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 18px #17203312;
+    }
+    h2 { margin-top: 0; }
+    .filters, .fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+      gap: 13px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d5dce6;
+      border-radius: 8px;
+      font-size: 15px;
+      background: white;
+    }
+    textarea { min-height: 95px; resize: vertical; }
+    button {
+      background: #f2b400;
+      color: #14213a;
+      border: 0;
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    button:hover { background: #ffd04b; }
+    .primary { background: #173c70; color: white; }
+    .primary:hover { background: #24548e; }
+    .cars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(245px,1fr));
+      gap: 20px;
+    }
+    .car {
+      background: white;
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px #17203312;
+    }
+    .car img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      background: #e5eaf0;
+    }
+    .car-info { padding: 17px; }
+    .price { color: #17613c; font-size: 23px; font-weight: bold; }
+    .details { color: #64748b; font-size: 14px; line-height: 1.8; }
+    footer {
+      text-align: center;
+      background: #101d35;
+      color: white;
+      padding: 25px;
+      margin-top: 50px;
+    }
+    .note { color: #64748b; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">Auto<span>Kosova</span></div>
+    <p>Platforma për shitjen e veturave</p>
+  </div>
+  <button onclick="document.getElementById('forma').scrollIntoView()">+ Shit veturën</button>
+</header>
+
+<section class="hero">
+  <h1>Gjeje veturën tënde!</h1>
+  <p>Shfleto veturat në shitje në Kosovë.</p>
+</section>
+
+<main>
+  <section class="panel">
+    <h2>Kërko veturë</h2>
+    <div class="filters">
+      <input id="kerko" placeholder="Marka ose modeli">
+      <select id="karburanti">
+        <option value="">Të gjitha karburantet</option>
+        <option>Naftë</option>
+        <option>Benzinë</option>
+        <option>Hibrid</option>
+        <option>Elektrik</option>
+        <option>Gaz</option>
+      </select>
+      <input id="cmimiMax" type="number" placeholder="Çmimi maksimal (€)">
+      <button onclick="kerkoVetura()">Kërko</button>
+    </div>
+  </section>
+
+  <section class="panel" id="forma">
+    <h2>Publiko veturën tënde</h2>
+    <form id="veturaForm">
+      <div class="fields">
+        <input id="marka" placeholder="Marka *" required>
+        <input id="modeli" placeholder="Modeli *" required>
+        <input id="viti" type="number" placeholder="Viti">
+        <input id="cmimi" type="number" min="1" placeholder="Çmimi në euro *" required>
+        <input id="km" type="number" min="0" placeholder="Kilometrazha *" required>
+        <select id="fuel">
+          <option value="">Karburanti</option>
+          <option>Naftë</option>
+          <option>Benzinë</option>
+          <option>Hibrid</option>
+          <option>Elektrik</option>
+          <option>Gaz</option>
+        </select>
+        <select id="ndrruesi">
+          <option value="">Ndërruesi</option>
+          <option>Manual</option>
+          <option>Automatik</option>
+        </select>
+        <input id="vendi" placeholder="Qyteti">
+        <input id="telefoni" type="tel" placeholder="Numri i telefonit">
+        <input id="fotot" type="file" accept="image/*" multiple>
+      </div>
+      <p class="note">* Marka, modeli, çmimi dhe kilometrazha janë të detyrueshme.</p>
+      <p><textarea id="pershkrimi" placeholder="Përshkrimi i veturës"></textarea></p>
+      <button class="primary" type="submit">Publiko veturën</button>
+      <p id="mesazhi" class="note"></p>
+    </form>
+  </section>
+
+  <h2>Veturat në shitje</h2>
+  <div class="cars" id="lista">
+    <p>Ende nuk ka vetura të publikuara.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="logo">Auto<span>Kosova</span></div>
+  <p>Vendi yt për blerjen dhe shitjen e veturave.</p>
+</footer>
+
+<script>
+  let veturat = [];
+
+  document.getElementById("veturaForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const fotot = document.getElementById("fotot").files;
+    const vetura = {
+      marka: document.getElementById("marka").value.trim(),
+      modeli: document.getElementById("modeli").value.trim(),
+      viti: document.getElementById("viti").value,
+      cmimi: Number(document.getElementById("cmimi").value),
+      km: Number(document.getElementById("km").value),
+      karburanti: document.getElementById("fuel").value,
+      ndrruesi: document.getElementById("ndrruesi").value,
+      vendi: document.getElementById("vendi").value,
+      telefoni: document.getElementById("telefoni").value,
+      pershkrimi: document.getElementById("pershkrimi").value,
+      foto: fotot.length ? URL.createObjectURL(fotot[0]) : ""
+    };
+
+    if (!vetura.marka || !vetura.modeli || vetura.cmimi <= 0 ||
+        !Number.isFinite(vetura.km) || vetura.km < 0 ||
+        document.getElementById("km").value === "") {
+      document.getElementById("mesazhi").textContent =
+        "Plotëso markën, modelin, çmimin dhe kilometrazhën.";
+      return;
+    }
+
+    veturat.unshift(vetura);
+    shfaqVetura(veturat);
+    this.reset();
+    document.getElementById("mesazhi").textContent =
+      "Vetura u shtua në këtë pamje. Ruajtja online do të lidhet në hapin tjetër.";
+  });
+
+  function shfaqVetura(teShfaqura) {
+    const lista = document.getElementById("lista");
+    lista.innerHTML = "";
+
+    if (!teShfaqura.length) {
+      lista.innerHTML = "<p>Nuk u gjet asnjë veturë.</p>";
+      return;
+    }
+
+    teShfaqura.forEach(v => {
+      const karta = document.createElement("article");
+      karta.className = "car";
+      const foto = document.createElement("img");
+      foto.alt = v.marka + " " + v.modeli;
+      foto.src = v.foto || "https://placehold.co/600x400?text=AutoKosova";
+      const info = document.createElement("div");
+      info.className = "car-info";
+      const titulli = document.createElement("h3");
+      titulli.textContent = v.marka + " " + v.modeli;
+      const cmimi = document.createElement("div");
+      cmimi.className = "price";
+      cmimi.textContent = v.cmimi.toLocaleString("de-DE") + " €";
+      const detajet = document.createElement("p");
+      detajet.className = "details";
+      detajet.textContent =
+        (v.viti || "—") + " | " + v.km.toLocaleString("de-DE") +
+        " km | " + (v.karburanti || "—") + " | " + (v.ndrruesi || "—") +
+        " | " + (v.vendi || "—");
+      const pershkrimi = document.createElement("p");
+      pershkrimi.textContent = v.pershkrimi;
+      const tel = document.createElement("p");
+      tel.className = "details";
+      tel.textContent = v.telefoni ? "Tel: " + v.telefoni : "";
+      info.append(titulli, cmimi, detajet, pershkrimi, tel);
+      karta.append(foto, info);
+      lista.append(karta);
+    });
+  }
+
+  function kerkoVetura() {
+    const fjala = document.getElementById("kerko").value.toLowerCase();
+    const fuel = document.getElementById("karburanti").value;
+    const max = Number(document.getElementById("cmimiMax").value);
+
+    shfaqVetura(veturat.filter(v =>
+      (v.marka + " " + v.modeli).toLowerCase().includes(fjala) &&
+      (!fuel || v.karburanti === fuel) &&
+      (!max || v.cmimi <= max)
+    ));
+  }
+</script>
+</body>
+</html>
