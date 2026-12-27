@@ -96,8 +96,11 @@ footer{text-align:center;background:#101d35;color:white;padding:22px;margin-top:
 
 <input id="vendi" placeholder="Qyteti">
 <input id="telefoni" type="tel" placeholder="Numri i telefonit">
-<label for="foto" class="full">Zgjedh fotografinë e veturës (Foto)</label>
-<input id="foto" type="file" accept="image/*" lang="sq">
+<label for="foto" class="full" style="display:block;padding:13px;border:1px solid #d5dbe5;border-radius:7px;cursor:pointer">
+📷 ZGJEDH FOTOGRAFINË
+</label>
+<input id="foto" type="file" accept="image/*" style="display:none">
+<span id="fotoEmri" class="full">Nuk është zgjedhur asnjë fotografi</span>
 <textarea id="pershkrimi" placeholder="Përshkrimi i veturës"></textarea>
 
 <button class="full" id="publikoBtn" type="submit">Publiko veturën</button>
