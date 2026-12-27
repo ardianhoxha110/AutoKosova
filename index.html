@@ -3,229 +3,300 @@
 <html lang="sq">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AutoKosova - Shitje Vetura</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoKosova</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5f8;color:#172033}
-header{background:#101d35;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center}
+body{margin:0;font-family:Arial;background:#f3f5f8;color:#172033}
+header{background:#101d35;color:white;padding:22px 6%;display:flex;justify-content:space-between}
 .logo{font-size:27px;font-weight:bold}.logo span{color:#ffca28}
 header a{color:white;text-decoration:none}
 .hero{background:#172b4d;color:white;text-align:center;padding:45px 15px}
-.hero h1{font-size:34px;margin:0 0 12px}
 .container{max-width:1100px;margin:30px auto;padding:0 16px}
-.panel{background:white;padding:22px;border-radius:12px;margin-bottom:25px;box-shadow:0 3px 14px #0000000c}
+.panel{background:white;padding:22px;border-radius:12px;margin-bottom:25px}
 h2{margin-top:0}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #d5dbe5;border-radius:7px;font-size:15px}
+form,.search{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d5dbe5;border-radius:7px;font-size:15px;background:white}
 textarea{grid-column:1/-1;min-height:90px}
-button{background:#ffca28;border:0;padding:14px 22px;border-radius:7px;font-weight:bold;font-size:15px;cursor:pointer}
-button:hover{background:#f0b900}
+button{background:#ffca28;border:0;padding:14px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
 .full{grid-column:1/-1}
-.search{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.car{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 14px #00000012}
-.car img{width:100%;height:190px;object-fit:cover;background:#e5e7eb}
+.car{background:white;border-radius:12px;overflow:hidden}
+.car img{width:100%;height:190px;object-fit:cover}
 .car-info{padding:16px}
 .price{font-size:23px;font-weight:bold;color:#d69b00;margin:10px 0}
 .details{color:#586174;font-size:14px;line-height:1.8}
-footer{text-align:center;background:#101d35;color:white;padding:22px;margin-top:40px}
 #status{margin-top:12px;font-weight:bold}
-@media(max-width:600px){.hero h1{font-size:27px}header{padding:18px}}
+footer{text-align:center;background:#101d35;color:white;padding:22px;margin-top:40px}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">Auto<span>Kosova</span></div>
-  <a href="#publiko">Publiko veturën</a>
+<div class="logo">Auto<span>Kosova</span></div>
+<a href="#publiko">Publiko veturën</a>
 </header>
 
 <section class="hero">
-  <h1>Gjeje veturën tënde të ardhshme</h1>
-  <p>Shpallje për vetura në Kosovë</p>
+<h1>Gjeje veturën tënde të ardhshme</h1>
+<p>Shpallje për vetura në Kosovë</p>
 </section>
 
 <main class="container">
-  <section class="panel">
-    <h2>Kërko vetura</h2>
-    <div class="search">
-      <input id="kerkoMarken" placeholder="Marka">
-      <input id="kerkoModelin" placeholder="Modeli">
-      <button onclick="kerko()">Kërko</button>
-      <button onclick="ngarkoVeturat()">Shfaq të gjitha</button>
-    </div>
-  </section>
 
-  <section class="panel" id="publiko">
-    <h2>Publiko veturën tënde</h2>
-    <form id="forma">
-      <input id="marka" placeholder="Marka e veturës *" required>
-      <input id="modeli" placeholder="Modeli *" required>
-      <input id="cmimi" type="number" min="1" placeholder="Çmimi në € *" required>
-      <input id="km" type="number" min="0" placeholder="Kilometrazha *" required>
-      <input id="viti" type="number" min="1900" max="2027" placeholder="Viti">
-      <select id="karburanti">
-        <option value="">Karburanti</option>
-        <option value="Benzinë">Benzinë</option>
-        <option value="Dizel">Dizel</option>
-        <option value="Hibrid">Hibrid</option>
-        <option value="Elektrike">Elektrike</option>
-        <option value="Gaz">Gaz</option>
-      </select>
-      <select id="ndrruesi">
-        <option value="">Ndërruesi</option>
-        <option value="Manual">Manual</option>
-        <option value="Automatik">Automatik</option>
-      </select>
-      <input id="vendi" placeholder="Qyteti">
-      <input id="telefoni" type="tel" placeholder="Numri i telefonit">
-      <input id="foto" type="file" accept="image/*">
-      <textarea id="pershkrimi" placeholder="Përshkrimi i veturës"></textarea>
-      <button class="full" id="publikoBtn" type="submit">Publiko veturën</button>
-    </form>
-    <div id="status"></div>
-  </section>
+<section class="panel">
+<h2>Kërko vetura</h2>
+<div class="search">
+<select id="kerkoMarken">
+<option value="">Të gjitha markat</option>
+</select>
+<select id="kerkoModelin" disabled>
+<option value="">Të gjitha modelet</option>
+</select>
+<button onclick="kerko()">Kërko</button>
+<button onclick="ngarkoVeturat()">Shfaq të gjitha</button>
+</div>
+</section>
 
-  <h2>Veturat e publikuara</h2>
-  <div id="lista" class="cars">Duke ngarkuar veturat...</div>
+<section class="panel" id="publiko">
+<h2>Publiko veturën tënde</h2>
+<form id="forma">
+<select id="marka" required>
+<option value="">Zgjedh markën *</option>
+</select>
+
+<select id="modeli" required disabled>
+<option value="">Zgjedh markën së pari</option>
+</select>
+
+<input id="cmimi" type="number" min="1" placeholder="Çmimi në € *" required>
+<input id="km" type="number" min="0" placeholder="Kilometrazha *" required>
+
+<select id="viti" required>
+<option value="">Zgjedh vitin *</option>
+</select>
+
+<select id="karburanti">
+<option value="">Karburanti</option>
+<option>Benzinë</option>
+<option>Dizel</option>
+<option>Hibrid</option>
+<option>Elektrike</option>
+<option>Gaz</option>
+<option>LPG</option>
+</select>
+
+<select id="ndrruesi">
+<option value="">Ndërruesi</option>
+<option>Manual</option>
+<option>Automatik</option>
+</select>
+
+<input id="vendi" placeholder="Qyteti">
+<input id="telefoni" type="tel" placeholder="Numri i telefonit">
+<input id="foto" type="file" accept="image/*">
+<textarea id="pershkrimi" placeholder="Përshkrimi i veturës"></textarea>
+
+<button class="full" id="publikoBtn" type="submit">Publiko veturën</button>
+</form>
+<div id="status"></div>
+</section>
+
+<h2>Veturat e publikuara</h2>
+<div id="lista" class="cars">Duke ngarkuar veturat...</div>
 </main>
 
 <footer>© 2026 AutoKosova - Tregu i veturave</footer>
 
 <script>
-const SUPABASE_URL = "https://okkiqqaczzgkkexufrpp.supabase.co";
-const SUPABASE_KEY = "sb_publishable_C7xOT_hntEHqmXQk7s7uEA_-ArJVf3m";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL="https://okkiqqaczzgkkexufrpp.supabase.co";
+const SUPABASE_KEY="sb_publishable_C7xOT_hntEHqmXQk7s7uEA_-ArJVf3m";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const lista = document.getElementById("lista");
-const statusi = document.getElementById("status");
+const modelet={
+"Abarth":["500","595","695"],
+"Acura":["MDX","RDX","TLX"],
+"Alfa Romeo":["Giulia","Giulietta","Stelvio","Tonale","159"],
+"Audi":["A1","A3","A4","A5","A6","A7","A8","Q2","Q3","Q5","Q7","Q8","TT","e-tron"],
+"BMW":["Seria 1","Seria 2","Seria 3","Seria 4","Seria 5","Seria 6","Seria 7","X1","X2","X3","X4","X5","X6","X7","Z4","i3","i4","iX"],
+"BYD":["Atto 3","Dolphin","Han","Seal","Tang"],
+"Chevrolet":["Aveo","Cruze","Captiva","Spark","Malibu","Trax"],
+"Chrysler":["300C","Pacifica","Voyager"],
+"Citroën":["C1","C3","C4","C5","Berlingo","DS3"],
+"Cupra":["Ateca","Born","Formentor","Leon"],
+"Dacia":["Duster","Logan","Sandero","Spring","Jogger","Lodgy"],
+"Daewoo":["Matiz","Lanos","Nubira"],
+"Daihatsu":["Terios","Sirion","Cuore"],
+"Dodge":["Challenger","Charger","Durango","Journey"],
+"DS":["DS3","DS4","DS7"],
+"Fiat":["500","500X","Panda","Punto","Tipo","Doblo","Ducato"],
+"Ford":["Fiesta","Focus","Mondeo","Kuga","Puma","EcoSport","Explorer","Mustang","Ranger","Transit","S-Max","C-Max"],
+"Honda":["Civic","Accord","Jazz","CR-V","HR-V","FR-V","e:Ny1"],
+"Hyundai":["i10","i20","i30","i40","Kona","Tucson","Santa Fe","Bayon","Ioniq 5","Ioniq 6"],
+"Infiniti":["Q30","Q50","QX30","QX50","QX70"],
+"Isuzu":["D-Max","MU-X"],
+"Jaguar":["XE","XF","XJ","E-Pace","F-Pace","I-Pace","F-Type"],
+"Jeep":["Renegade","Compass","Cherokee","Grand Cherokee","Wrangler","Avenger"],
+"Kia":["Picanto","Rio","Ceed","Proceed","Stonic","Sportage","Sorento","Niro","EV3","EV6","EV9"],
+"Lancia":["Ypsilon","Delta","Thema"],
+"Land Rover":["Defender","Discovery","Discovery Sport","Freelander","Range Rover","Range Rover Sport","Evoque","Velar"],
+"Lexus":["CT","IS","ES","GS","LS","NX","RX","UX","RZ"],
+"Lincoln":["Navigator","MKC","MKX"],
+"Mahindra":["XUV500","Scorpio"],
+"Maserati":["Ghibli","Levante","Quattroporte","Grecale"],
+"Mazda":["2","3","5","6","CX-3","CX-5","CX-30","CX-60","MX-5"],
+"Mercedes-Benz":["A-Class","B-Class","C-Class","CLA","CLS","E-Class","S-Class","GLA","GLB","GLC","GLE","GLS","G-Class","V-Class","EQA","EQB","EQE","EQS","Sprinter"],
+"MG":["MG3","MG4","ZS","HS","Marvel R"],
+"Mini":["Cooper","Clubman","Countryman","Paceman"],
+"Mitsubishi":["Colt","Lancer","ASX","Eclipse Cross","Outlander","Pajero","L200"],
+"Nissan":["Micra","Juke","Qashqai","X-Trail","Leaf","Navara","Note","Pulsar"],
+"Opel":["Corsa","Astra","Insignia","Vectra","Zafira","Mokka","Crossland","Grandland","Meriva","Frontera"],
+"Peugeot":["108","208","2008","308","3008","408","508","5008","Partner","Rifter","Expert"],
+"Polestar":["Polestar 2","Polestar 3","Polestar 4"],
+"Porsche":["911","Cayenne","Macan","Panamera","Taycan","Boxster","Cayman"],
+"Renault":["Clio","Megane","Captur","Kadjar","Austral","Scenic","Kangoo","Talisman","Zoe","Espace"],
+"Saab":["9-3","9-5"],
+"SEAT":["Mii","Ibiza","Leon","Arona","Ateca","Tarraco","Alhambra"],
+"Škoda":["Citigo","Fabia","Scala","Rapid","Octavia","Superb","Kamiq","Karoq","Kodiaq","Enyaq"],
+"Smart":["ForTwo","ForFour","#1","#3"],
+"Subaru":["Impreza","Legacy","Forester","Outback","XV","Crosstrek"],
+"Suzuki":["Swift","Ignis","Vitara","S-Cross","Jimny","SX4"],
+"Tesla":["Model 3","Model S","Model X","Model Y"],
+"Toyota":["Aygo","Yaris","Corolla","Camry","Prius","C-HR","RAV4","Land Cruiser","Hilux","Proace","bZ4X"],
+"Volkswagen":["Up","Polo","Golf","Jetta","Passat","Arteon","T-Cross","T-Roc","Tiguan","Touareg","Touran","Sharan","Caddy","Transporter","ID.3","ID.4","ID.5","ID.7"],
+"Volvo":["C30","S40","S60","S80","S90","V40","V50","V60","V70","V90","XC40","XC60","XC70","XC90","EX30","EX40","EX90"]
+};
 
-function pastro(vlera) {
-  return String(vlera ?? "").replace(/[&<>"']/g, shkronja => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
-  }[shkronja]));
+function mbushMarkat(id){
+ const select=document.getElementById(id);
+ Object.keys(modelet).sort().forEach(m=>{
+  const option=document.createElement("option");
+  option.value=m;option.textContent=m;select.appendChild(option);
+ });
 }
 
-async function ngarkoVeturat() {
-  lista.innerHTML = "Duke ngarkuar...";
-  const { data, error } = await db.from("Vetura").select("*");
-
-  if (error) {
-    lista.innerHTML = "Gabim gjatë ngarkimit: " + pastro(error.message);
-    return;
-  }
-
-  shfaqVeturat(data || []);
+function mbushModelet(markaId,modelId){
+ const marka=document.getElementById(markaId).value;
+ const modeli=document.getElementById(modelId);
+ modeli.innerHTML="";
+ const fillestar=document.createElement("option");
+ fillestar.value="";
+ fillestar.textContent=marka?"Zgjedh modelin":"Zgjedh markën së pari";
+ modeli.appendChild(fillestar);
+ modeli.disabled=!marka;
+ if(marka && modelet[marka]){
+  modelet[marka].forEach(m=>{
+   const option=document.createElement("option");
+   option.value=m;option.textContent=m;modeli.appendChild(option);
+  });
+ }
 }
 
-function shfaqVeturat(veturat) {
-  if (!veturat.length) {
-    lista.innerHTML = "Ende nuk ka vetura të publikuara.";
-    return;
-  }
+mbushMarkat("marka");
+mbushMarkat("kerkoMarken");
 
-  lista.innerHTML = veturat.map(v => `
-    <article class="car">
-      <img src="${pastro(v.foto || "")}" alt="Foto e veturës"
-        onerror="this.style.display='none'">
-      <div class="car-info">
-        <h3>${pastro(v.Marka)} ${pastro(v.Modeli)}</h3>
-        <div class="price">${pastro(v.cmimi)} €</div>
-        <div class="details">
-          Viti: ${pastro(v.viti || "-")}<br>
-          Kilometrazha: ${pastro(v.kilometrazha)} km<br>
-          Karburanti: ${pastro(v.karburanti || "-")}<br>
-          Ndërruesi: ${pastro(v.ndrruesi || "-")}<br>
-          Vendi: ${pastro(v.vendi || "-")}<br>
-          Telefoni: ${pastro(v.telefoni || "-")}
-        </div>
-        <p>${pastro(v.pershkrimi || "")}</p>
-      </div>
-    </article>
-  `).join("");
+document.getElementById("marka").addEventListener("change",()=>{
+ mbushModelet("marka","modeli");
+});
+document.getElementById("kerkoMarken").addEventListener("change",()=>{
+ mbushModelet("kerkoMarken","kerkoModelin");
+});
+
+const viti=document.getElementById("viti");
+for(let y=2027;y>=1980;y--){
+ const option=document.createElement("option");
+ option.value=y;option.textContent=y;viti.appendChild(option);
 }
 
-async function kerko() {
-  const marka = document.getElementById("kerkoMarken").value.trim();
-  const modeli = document.getElementById("kerkoModelin").value.trim();
-
-  let kerkesa = db.from("Vetura").select("*");
-
-  if (marka) kerkesa = kerkesa.ilike("Marka", "%" + marka + "%");
-  if (modeli) kerkesa = kerkesa.ilike("Modeli", "%" + modeli + "%");
-
-  const { data, error } = await kerkesa;
-
-  if (error) {
-    lista.innerHTML = "Gabim: " + pastro(error.message);
-    return;
-  }
-
-  shfaqVeturat(data || []);
+function pastro(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 }
 
-document.getElementById("forma").addEventListener("submit", async function(e) {
-  e.preventDefault();
+const lista=document.getElementById("lista");
+const statusi=document.getElementById("status");
 
-  const butoni = document.getElementById("publikoBtn");
-  butoni.disabled = true;
-  butoni.textContent = "Duke publikuar...";
-  statusi.textContent = "Duke ruajtur veturën...";
+async function ngarkoVeturat(){
+ lista.innerHTML="Duke ngarkuar...";
+ const {data,error}=await db.from("Vetura").select("*");
+ if(error){lista.textContent="Gabim: "+error.message;return;}
+ shfaqVeturat(data||[]);
+}
 
-  try {
-    let fotoUrl = null;
-    const file = document.getElementById("foto").files[0];
+function shfaqVeturat(veturat){
+ if(!veturat.length){lista.innerHTML="Nuk ka vetura të publikuara.";return;}
+ lista.innerHTML=veturat.map(v=>`
+ <article class="car">
+ ${v.foto?`<img src="${pastro(v.foto)}" alt="Foto e veturës">`:""}
+ <div class="car-info">
+ <h3>${pastro(v.Marka)} ${pastro(v.Modeli)}</h3>
+ <div class="price">${pastro(v.cmimi)} €</div>
+ <div class="details">
+ Viti: ${pastro(v.viti||"-")}<br>
+ Kilometrazha: ${pastro(v.kilometrazha)} km<br>
+ Karburanti: ${pastro(v.karburanti||"-")}<br>
+ Ndërruesi: ${pastro(v.ndrruesi||"-")}<br>
+ Vendi: ${pastro(v.vendi||"-")}<br>
+ Telefoni: ${pastro(v.telefoni||"-")}
+ </div>
+ <p>${pastro(v.pershkrimi||"")}</p>
+ </div></article>`).join("");
+}
 
-    if (file) {
-      if (!file.type.startsWith("image/")) {
-        throw new Error("Zgjedh një fotografi të vlefshme.");
-      }
+async function kerko(){
+ const marka=document.getElementById("kerkoMarken").value;
+ const modeli=document.getElementById("kerkoModelin").value;
+ let kerkesa=db.from("Vetura").select("*");
+ if(marka)kerkesa=kerkesa.eq("Marka",marka);
+ if(modeli)kerkesa=kerkesa.eq("Modeli",modeli);
+ const {data,error}=await kerkesa;
+ if(error){lista.textContent="Gabim: "+error.message;return;}
+ shfaqVeturat(data||[]);
+}
 
-      const emri = Date.now() + "-" + file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const { error: fotoGabim } = await db.storage
-        .from("fotot-veturave")
-        .upload(emri, file);
-
-      if (fotoGabim) throw fotoGabim;
-
-      const { data: urlData } = db.storage
-        .from("fotot-veturave")
-        .getPublicUrl(emri);
-
-      fotoUrl = urlData.publicUrl;
-    }
-
-    const vetura = {
-      Marka: document.getElementById("marka").value.trim(),
-      Modeli: document.getElementById("modeli").value.trim(),
-      cmimi: Number(document.getElementById("cmimi").value),
-      kilometrazha: Number(document.getElementById("km").value),
-      viti: document.getElementById("viti").value
-        ? Number(document.getElementById("viti").value) : null,
-      karburanti: document.getElementById("karburanti").value || null,
-      ndrruesi: document.getElementById("ndrruesi").value || null,
-      vendi: document.getElementById("vendi").value.trim() || null,
-      telefoni: document.getElementById("telefoni").value.trim() || null,
-      pershkrimi: document.getElementById("pershkrimi").value.trim() || null,
-      foto: fotoUrl
-    };
-
-    const { error } = await db.from("Vetura").insert([vetura]);
-
-    if (error) throw error;
-
-    statusi.textContent = "Vetura u publikua me sukses!";
-    document.getElementById("forma").reset();
-    await ngarkoVeturat();
-
-  } catch (error) {
-    statusi.textContent = "Gabim: " + error.message;
-  } finally {
-    butoni.disabled = false;
-    butoni.textContent = "Publiko veturën";
+document.getElementById("forma").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const butoni=document.getElementById("publikoBtn");
+ butoni.disabled=true;
+ statusi.textContent="Duke publikuar veturën...";
+ try{
+  let fotoUrl=null;
+  const file=document.getElementById("foto").files[0];
+  if(file){
+   if(!file.type.startsWith("image/"))throw new Error("Zgjedh një fotografi të vlefshme.");
+   const emri=Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+   const {error}=await db.storage.from("fotot-veturave").upload(emri,file);
+   if(error)throw error;
+   fotoUrl=db.storage.from("fotot-veturave").getPublicUrl(emri).data.publicUrl;
   }
+
+  const vetura={
+   Marka:document.getElementById("marka").value,
+   Modeli:document.getElementById("modeli").value,
+   cmimi:Number(document.getElementById("cmimi").value),
+   kilometrazha:Number(document.getElementById("km").value),
+   viti:Number(document.getElementById("viti").value),
+   karburanti:document.getElementById("karburanti").value||null,
+   ndrruesi:document.getElementById("ndrruesi").value||null,
+   vendi:document.getElementById("vendi").value.trim()||null,
+   telefoni:document.getElementById("telefoni").value.trim()||null,
+   pershkrimi:document.getElementById("pershkrimi").value.trim()||null,
+   foto:fotoUrl
+  };
+
+  const {error}=await db.from("Vetura").insert([vetura]);
+  if(error)throw error;
+  statusi.textContent="Vetura u publikua me sukses!";
+  e.target.reset();
+  document.getElementById("modeli").disabled=true;
+  document.getElementById("modeli").innerHTML='<option value="">Zgjedh markën së pari</option>';
+  await ngarkoVeturat();
+ }catch(error){
+  statusi.textContent="Gabim: "+error.message;
+ }finally{
+  butoni.disabled=false;
+ }
 });
 
 ngarkoVeturat();
